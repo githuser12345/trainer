@@ -4,185 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projekt Ironman</title>
-<meta name="claude:search" content="Trainings-App mit Wochenübersicht für einen 14-wöchigen Hybridplan aus Laufen und Powerlifting bis zu einem Halbmarathon. Jede Woche zeigt Tag für Tag Läufe und Kraftübungen mit Sätzen und Wiederholungen, Feldern für das selbst eingetragene Gewicht und Häkchen pro Übung oder ganzem Tag. Dazu gibt es eine Kalenderansicht der Woche. Ein Balkenstreifen zeigt die Wochenkilometer aller Wochen, dazu Tempo-Zonen und Regeln. Ähnlich wie ein Trainingskalender oder Trainingstagebuch.">
+<meta name="claude:search" content="Trainings-App mit Wochenübersicht für einen 14-wöchigen Hybridplan aus Laufen und Powerlifting bis zu einem Halbmarathon. Jede Woche zeigt Tag für Tag Läufe und Kraftübungen mit Sätzen und Wiederholungen, Feldern für das selbst eingetragene Gewicht und Häkchen pro Übung oder ganzem Tag, dazu eine Kalenderansicht. Dunkelblaues Design mit animierter Szene eines Läufers vor Bergen und Wellen, Fortschrittsringen, Konfetti beim Abhaken und einer Tempo-Leiter. Ähnlich wie ein Trainingskalender oder Trainingstagebuch.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#d2452b">
+<meta name="theme-color" content="#050d24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ironman">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120c0a);--ink:light-dark(#17110f,#f4ece8);--mute:light-dark(#6b5f5a,#b3a49d);--line:light-dark(#ece4e0,#2b211d);--card:light-dark(#faf6f4,#1b1310);--red:#d2452b;--hero:light-dark(#d2452b,#7e2414);--str:light-dark(#22304a,#9fb3d9);--ok:light-dark(#1b7a4b,#5fd39a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--bg:#050d24;--bg2:#0a1838;--glass:rgba(120,160,255,.07);--glass2:rgba(120,160,255,.12);--line:rgba(148,190,255,.16);--ink:#eaf2ff;--mute:#93a8cf;--run:#38bdf8;--run2:#22d3ee;--str:#818cf8;--str2:#6366f1;--hot:#ff6b6b;--ok:#5eead4;--r:18px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
-.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+html{scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(1200px 600px at 85% 0%,#12307a55,transparent 60%),radial-gradient(900px 500px at 0% 40%,#0e2a6b44,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Sora,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--run);outline-offset:2px}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fromR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M9 21l2.5-5 3 2.5V22M6.5 12.5L9.5 9l4 1 2.5 3 3 .5M11.5 10l-2 6"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></symbol>
+  <symbol id="i-pull" viewBox="0 0 24 24"><path d="M3 3h18M8 3v4M16 3v4"/><circle cx="12" cy="9" r="2"/><path d="M8 7c0 4 8 4 8 0M12 11v6M10 21l2-4 2 4"/></symbol>
+  <symbol id="i-core" viewBox="0 0 24 24"><path d="M2 18h20M5 14l11-3"/><circle cx="18.5" cy="10" r="2"/><path d="M5 14v4M15 11.3V18"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4M18 6l1.5-1.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+</svg>
 
 <style>
-.hero{background:var(--hero);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.kick{font-size:15px;opacity:.85;margin:0 0 6px}
-.hero h1{font-size:clamp(40px,6vw,56px)}
-.phase{font-size:17px;margin:8px 0 18px;opacity:.92}
-.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
-.stat .num{font-size:clamp(30px,4vw,40px)}
-.stat span{display:block;font-size:14px;opacity:.85}
-.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;height:170px}
-.wk{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:4px;border-radius:4px}
-.wk:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.bar{position:relative;background:rgba(255,255,255,.28);border-radius:3px 3px 0 0;overflow:hidden}
-.bar i{position:absolute;left:0;right:0;bottom:0;background:#fff}
-.wk.cur .bar{background:rgba(255,255,255,.5);box-shadow:0 0 0 2px #fff}
-.wk.dl .bar{background:rgba(255,255,255,.16)}
-.wk b{font:600 13px Barlow,sans-serif;text-align:center;opacity:.85}
-.wk.cur b{opacity:1}
-.legend{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-top:8px;gap:12px;flex-wrap:wrap}
+.hero{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:flex-start;padding-top:clamp(24px,4vw,48px);padding-bottom:190px;isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.scene .tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+.lay{animation:scroll linear infinite}
+@keyframes scroll{to{transform:translateX(-1200px)}}
+.far{animation-duration:70s}.near{animation-duration:28s}.wav1{animation-duration:14s}.wav2{animation-duration:9s;animation-direction:reverse}
+.dash{stroke-dasharray:34 30;animation:dash .9s linear infinite}
+@keyframes dash{to{stroke-dashoffset:64}}
+.glow{animation:pulse 6s ease-in-out infinite alternate;transform-origin:1080px 110px}
+@keyframes pulse{to{transform:scale(1.15);opacity:.8}}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:250px;background:#040b22}.scene{top:auto;height:380px}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#cfe3ff;background:rgba(255,255,255,.08);border:1px solid var(--line);padding:6px 12px;border-radius:99px;backdrop-filter:blur(8px);margin:0 0 16px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--run);box-shadow:0 0 12px var(--run);animation:pulse2 1.6s ease-in-out infinite}
+@keyframes pulse2{50%{opacity:.3}}
+.hero h1{font-size:clamp(40px,6.4vw,68px);font-weight:800;background:linear-gradient(100deg,#fff 30%,#9fdcff 60%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.phase{font-size:17px;color:#cfe0ff;margin:10px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(10,24,56,.55);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.chip .num{font-size:28px}
+.chip span{display:block;font-size:13px;color:var(--mute)}
+.chip svg.ic{width:26px;height:26px;color:var(--run)}
+.side{display:flex;gap:18px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:820px){.side{justify-content:flex-start}.ring{width:120px;height:120px}.ring .num{font-size:28px}.next{flex:1;min-width:180px}}
+.ring{position:relative;width:170px;height:170px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .tr{stroke:rgba(255,255,255,.1)}
+.ring .pg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px #38bdf8aa)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .num{font-size:38px}
+.ring small{font-size:13px;color:var(--mute)}
+.next{max-width:260px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(12,40,96,.82),rgba(30,34,110,.82));border:1px solid rgba(125,211,252,.3);backdrop-filter:blur(10px)}
+.next small{font-size:13px;color:#bfe6ff}
+.next b{display:flex;gap:8px;align-items:center;font-family:Sora,sans-serif;font-size:18px;margin-top:4px}
+.next p{margin:4px 0 0;font-size:14px;color:var(--mute)}
 </style>
-<header class="band hero">
+<header class="hero band">
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040b22"/><stop offset=".6" stop-color="#0d2463"/><stop offset="1" stop-color="#1747a8"/></linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#bae6fd"/><stop offset=".25" stop-color="#7dd3fc" stop-opacity=".7"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0b1f55"/></linearGradient>
+      <linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14307a"/><stop offset="1" stop-color="#081639"/></linearGradient>
+      <linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9" stop-opacity=".55"/><stop offset="1" stop-color="#050d24"/></linearGradient>
+      <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <g id="stars" fill="#dbeafe"></g>
+    <circle class="glow" cx="1080" cy="110" r="170" fill="url(#sun)"/>
+    <circle cx="1080" cy="110" r="34" fill="#e0f2fe" opacity=".9"/>
+    <path class="lay far" id="far" fill="url(#fg1)" opacity=".75"/>
+    <path class="lay near" id="near" fill="url(#fg2)"/>
+    <rect y="326" width="1200" height="22" fill="#071331"/>
+    <line class="dash" x1="0" y1="337" x2="1264" y2="337" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="3"/>
+    <ellipse cx="606" cy="329" rx="26" ry="4" fill="#000" opacity=".35"/>
+    <g transform="translate(600 284)" stroke="#f8fbff" stroke-width="7" stroke-linecap="round" fill="none">
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur=".45s" repeatCount="indefinite"/>
+        <g stroke="#bcd3f5"><g><animateTransform attributeName="transform" type="rotate" values="38;-38;38" dur=".9s" begin="-.45s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><line x1="0" y1="0" x2="0" y2="22"/><g transform="translate(0 22)"><g><animateTransform attributeName="transform" type="rotate" values="10;85;10" dur=".9s" begin="-.45s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><line x1="0" y1="0" x2="0" y2="22"/></g></g></g><g transform="translate(7 -32)"><g><animateTransform attributeName="transform" type="rotate" values="45;-45;45" dur=".9s" begin="-.45s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><line x1="0" y1="0" x2="0" y2="18"/></g></g></g>
+        <line x1="0" y1="0" x2="7" y2="-34"/>
+        <circle cx="11" cy="-46" r="8" fill="#f8fbff" stroke="none"/>
+        <g transform="translate(7 -32)"><g><animateTransform attributeName="transform" type="rotate" values="-45;45;-45" dur=".9s" begin="-.45s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><line x1="0" y1="0" x2="0" y2="18"/></g></g><g><animateTransform attributeName="transform" type="rotate" values="-38;38;-38" dur=".9s" begin="-.45s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><line x1="0" y1="0" x2="0" y2="22"/><g transform="translate(0 22)"><g><animateTransform attributeName="transform" type="rotate" values="10;85;10" dur=".9s" begin="0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/><line x1="0" y1="0" x2="0" y2="22"/></g></g></g>
+      </g>
+    </g>
+    <path class="lay wav1" id="wav1" fill="url(#wv)"/>
+    <path class="lay wav2" id="wav2" fill="#050d24" opacity=".9"/>
+  </svg>
   <div class="wrap">
     <div>
-      <p class="kick">Projekt Ironman · Halbmarathon am 27. März</p>
+      <p class="kick"><i></i>Projekt Ironman · Halbmarathon am 27. März</p>
       <h1 id="title">Woche –</h1>
       <p class="phase" id="phase"></p>
-      <div class="stats">
-        <div class="stat"><div class="num" id="sKm">–</div><span>km diese Woche</span></div>
-        <div class="stat"><div class="num" id="sDone">–</div><span>Einheiten erledigt</span></div>
-        <div class="stat"><div class="num" id="sDays">–</div><span id="sDaysL">Tage bis zum HM</span></div>
+      <div class="chips">
+        <div class="chip"><svg class="ic"><use href="#i-run"/></svg><div><div class="num" id="sKm">–</div><span>km diese Woche</span></div></div>
+        <div class="chip"><svg class="ic"><use href="#i-flag"/></svg><div><div class="num" id="sDays">–</div><span id="sDaysL">Tage bis zum HM</span></div></div>
       </div>
     </div>
-    <div>
-      <div class="strip" id="strip" aria-label="Wochenkilometer aller 14 Wochen"></div>
-      <div class="legend"><span>Balken: geplante km · weiß gefüllt: abgehakt</span><span>Flache Balken: Deload</span></div>
+    <div class="side">
+      <div class="ring" aria-label="Wochenfortschritt">
+        <svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" id="ring" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+        <div><span class="num" id="sPct">0 %</span><small id="sDone">0 von 0</small></div>
+      </div>
+      <div class="next" id="next"></div>
     </div>
   </div>
 </header>
 
 <style>
-.bar2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:6px}
-.nav{display:flex;gap:8px;flex-wrap:wrap}
-.nav button{min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
-.nav button:disabled{opacity:.4;cursor:default}
-.nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#save{font-size:14px;color:var(--mute)}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding-top:10px}
-.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px}
-.day.today{border:2px solid var(--red);background:var(--bg)}
-.day.rest{opacity:.75}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
-.dh h3{font-size:26px}
-.dh small{display:block;color:var(--mute);font-size:14px;font-family:Barlow,sans-serif;font-weight:500;margin-top:2px}
-.tag{font-size:13px;font-weight:600;color:#fff;background:var(--red);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:4px;font-family:Barlow,sans-serif}
-.all{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
-.all input{width:20px;height:20px;accent-color:var(--ok);margin:0}
-.all.on{border-color:var(--ok);color:var(--ok)}
-.grp{font-size:13px;font-weight:600;margin:10px 0 2px;display:flex;align-items:center;gap:6px;color:var(--mute)}
-.grp::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.grp span{margin-left:auto;font-weight:500}
-.it{display:grid;grid-template-columns:28px minmax(0,1fr) 84px;gap:2px 8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.stripw{margin-top:-60px;position:relative;z-index:1}
+.strip{padding:18px 18px 12px;border-radius:var(--r);background:rgba(10,24,56,.72);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 20px 60px -20px #000c}
+.sh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.sh b{color:var(--ink);font-family:Sora,sans-serif}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:130px}
+.wk{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;border-radius:8px}
+.wk:focus-visible{outline:2px solid var(--run);outline-offset:3px}
+.col2{position:relative;height:var(--h);border-radius:8px 8px 4px 4px;background:rgba(148,190,255,.13);overflow:hidden;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms);transition:background .3s}
+@keyframes grow{from{transform:scaleY(0)}}
+.col2 i{position:absolute;left:0;right:0;bottom:0;height:var(--f);background:linear-gradient(to top,var(--run),var(--str));transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.wk:hover .col2{background:rgba(148,190,255,.22)}
+.wk.cur .col2{background:rgba(56,189,248,.28);box-shadow:inset 0 0 0 2px var(--run),0 0 18px #38bdf866}
+.wk.dl .col2{background:repeating-linear-gradient(135deg,rgba(148,190,255,.1) 0 5px,rgba(148,190,255,.04) 5px 10px)}
+.wk b{font:600 12px Inter,sans-serif;text-align:center;color:var(--mute)}
+.wk.cur b{color:var(--run)}
+</style>
+<section class="band stripw">
+  <div class="wrap strip">
+    <div class="sh"><span><b>14 Wochen</b> · Balken = geplante km, Füllung = abgehakt</span><span>Gestreift = Deload</span></div>
+    <div class="bars" id="strip"></div>
+  </div>
+</section>
+
+<style>
+.bar2{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;margin-top:14px;background:linear-gradient(var(--bg) 70%,transparent)}
+.nav{display:flex;gap:8px;align-items:center}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--glass);font-weight:600;transition:transform .15s,background .2s}
+.btn:hover{background:var(--glass2);transform:translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.seg button{position:relative;z-index:1;border:0;background:none;min-height:38px;padding:0 16px;font-weight:600;color:var(--mute);transition:color .25s}
+.seg button[aria-pressed=true]{color:#04122e}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:linear-gradient(135deg,var(--run2),var(--str));box-shadow:0 4px 20px #38bdf855;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.seg.isCal .pill{transform:translateX(100%)}
+#save{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+#save::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+</style>
+<div class="band"><div class="wrap bar2">
+  <div class="nav">
+    <button class="btn" id="prev" aria-label="Vorige Woche">‹</button>
+    <button class="btn" id="now">Diese Woche</button>
+    <button class="btn" id="next2" aria-label="Nächste Woche">›</button>
+  </div>
+  <span id="save">Lade…</span>
+  <div class="seg" id="seg" role="group" aria-label="Ansicht"><span class="pill"></span><button id="vList" aria-pressed="true">Liste</button><button id="vCal" aria-pressed="false">Kalender</button></div>
+</div></div>
+
+<style>
+main{padding-bottom:40px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.day{position:relative;border-radius:var(--r);padding:16px 16px 10px;background:linear-gradient(160deg,rgba(120,160,255,.09),rgba(120,160,255,.03));border:1px solid var(--line);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.enter .day,.enter .col{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+.enter.r .day,.enter.r .col{animation-name:fromR}.enter.l .day,.enter.l .col{animation-name:fromL}
+.day:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px #000}
+.day.today{border-color:transparent}
+.day.today::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),var(--run2),var(--str),#f0abfc,var(--run2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite;pointer-events:none}
+@keyframes spin{to{--a:360deg}}
+.day.rest{opacity:.8}
+.day.complete::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.4s ease-out 1;pointer-events:none}
+@keyframes shine{to{transform:translateX(100%)}}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.mini{width:44px;height:44px;flex:none;position:relative}
+.mini svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mini circle{fill:none;stroke-width:5}
+.mini .tr{stroke:rgba(255,255,255,.1)}
+.mini .pg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.mini b{position:absolute;inset:0;display:grid;place-content:center;font:700 13px Sora,sans-serif}
+.dh h3{font-size:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dh small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.tag{font:600 12px Inter,sans-serif;color:#fff;background:linear-gradient(135deg,#f472b6,var(--hot));border-radius:99px;padding:2px 9px;box-shadow:0 0 14px #ff6b6b66}
+.won{font:600 12px Inter,sans-serif;color:#04122e;background:var(--ok);border-radius:99px;padding:2px 9px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.all{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .25s}
+.all input{position:absolute;opacity:0;pointer-events:none}
+.all .sw{flex:none;width:30px;height:18px;border-radius:99px;background:rgba(255,255,255,.15);position:relative;transition:background .25s}
+.all .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.all.on{border-color:rgba(94,234,212,.5);color:var(--ok)}
+.all.on .sw{background:var(--ok)}.all.on .sw::after{transform:translateX(12px)}
+.all:has(input:focus-visible){outline:3px solid var(--run);outline-offset:2px}
+.grp{font-size:12px;font-weight:600;margin:12px 0 2px;display:flex;align-items:center;gap:6px;color:var(--c)}
+.grp span{margin-left:auto;color:var(--mute);font-weight:500}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) 80px;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .grp+.it{border-top:0}
-.it label{display:contents;cursor:pointer}
-.ck{appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--c);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
-.ck::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.ck:checked{background:var(--c)}
-.ck:checked::after{opacity:1}
-.ck:disabled,.val:disabled{opacity:.5;cursor:default}
-.nm{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-weight:600;cursor:pointer}
-.nm em{font-style:normal;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
-.it.done .nm span{text-decoration:line-through;text-decoration-color:var(--mute);opacity:.6}
-.val{width:100%;height:40px;font:600 16px Barlow,sans-serif;text-align:right;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-.val::placeholder{color:var(--mute);font-weight:500}
-.dt{grid-column:2/4;font-size:14px;color:var(--mute)}
-.restmsg{color:var(--mute);margin:6px 0 4px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:8px;padding-top:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.col{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
-.ch{padding:10px 10px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.ch h3{font-size:22px}.ch small{color:var(--mute);font-size:14px}
-.col.today .ch{background:var(--red);color:#fff;border-color:var(--red)}.col.today .ch small{color:#fff}
-.blk{all:unset;cursor:pointer;display:block;padding:10px;border-radius:10px;background:var(--c);color:#fff;font-size:14px;line-height:1.35}
-.blk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.blk b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:19px;margin-bottom:3px}
+.ckw{position:relative;width:28px;height:28px}
+.ck{appearance:none;position:absolute;inset:0;margin:0;border:2px solid var(--c);border-radius:9px;cursor:pointer;background:transparent;transition:background .25s,transform .2s,box-shadow .25s}
+.ck:checked{background:var(--c);box-shadow:0 0 16px var(--c);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.ck:active{transform:scale(.85)}
+.ck:disabled,.val:disabled{opacity:.45;cursor:default}
+.tick{position:absolute;inset:4px;pointer-events:none;fill:none;stroke:#04122e;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.tick path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s ease .05s}
+.ck:checked+.tick path{stroke-dashoffset:0}
+.nm{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+.nm svg.ic{color:var(--c)}
+.nm em{font-style:normal;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nm .t{transition:opacity .3s}
+.it.done .nm .t{opacity:.45;text-decoration:line-through;text-decoration-color:var(--c)}
+.val{width:100%;height:40px;font:600 16px Inter,sans-serif;text-align:right;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:rgba(4,12,34,.6);color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s}
+.val:focus{outline:0;border-color:var(--run);box-shadow:0 0 0 3px #38bdf833}
+.val::placeholder{color:#5e74a0;font-weight:500}
+.dt{grid-column:2/4;font-size:13px;color:var(--mute)}
+.restw{display:flex;align-items:center;gap:14px;padding:16px 0 10px;color:var(--mute)}
+.restw svg.ic{width:44px;height:44px;color:#a5b4fc;animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-6px) rotate(-8deg)}}
+</style>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.col{scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.ch h3{font-size:20px}.ch small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.col.today .ch{background:linear-gradient(135deg,#f472b6,var(--hot));border-color:transparent;box-shadow:0 8px 30px -8px #ff6b6b88}
+.col.today .ch small{color:#fff}
+.ch .mini{width:34px;height:34px}.ch .mini b{font-size:11px}
+.blk{all:unset;cursor:pointer;display:block;position:relative;overflow:hidden;padding:12px;border-radius:14px;background:linear-gradient(150deg,var(--c),var(--c2));color:#04122e;font-size:13px;line-height:1.4;font-weight:500;box-shadow:0 10px 30px -14px var(--c);transition:transform .2s}
+.blk:hover{transform:translateY(-3px) rotate(-.5deg)}
+.blk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.blk b{display:flex;align-items:center;gap:6px;font:700 16px Sora,sans-serif;margin-bottom:4px}
+.blk svg.ic{width:16px;height:16px}
+.blk .bg{position:absolute;right:-12px;bottom:-14px;width:70px;height:70px;opacity:.18;stroke-width:1.5}
 .blk.done{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--c)}
-.blk.done b::after{content:" ✓"}
-.blk.free{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
-.prog{font-size:13px;opacity:.85;margin-top:4px}
+.blk.done b::after{content:"✓";margin-left:auto;color:var(--c)}
+.blk.free{background:var(--glass);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.prog{height:4px;border-radius:9px;background:rgba(4,18,46,.25);margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:var(--p);background:#04122e;border-radius:inherit}
+.blk.done .prog{display:none}
 [hidden]{display:none!important}
 </style>
-<main class="band" style="padding-top:0">
+<main class="band">
   <div class="wrap">
-    <div class="bar2">
-      <div class="nav">
-        <button id="prev" aria-label="Vorige Woche">‹</button>
-        <button id="now">Diese Woche</button>
-        <button id="next" aria-label="Nächste Woche">›</button>
-      </div>
-      <div class="nav" role="group" aria-label="Ansicht">
-        <button id="vList" aria-pressed="true">Liste</button>
-        <button id="vCal" aria-pressed="false">Kalender</button>
-      </div>
-    </div>
-    <p id="save" style="margin:0">Lade gespeicherte Einträge…</p>
     <div class="board" id="board"></div>
     <div class="cal" id="cal" hidden></div>
   </div>
 </main>
 
 <style>
-.ref{border-top:1px solid var(--line)}
-.ref .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
-.ref h2{font-size:30px;margin-bottom:10px}
-.zones{display:grid;gap:8px}
-.z{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 12px;border-radius:8px;background:var(--card)}
-.z b{font-weight:600}.z span{font-variant-numeric:tabular-nums;font-weight:600;color:var(--red)}
-.z small{grid-column:1/-1;color:var(--mute);font-size:14px}
-.ref ul{margin:0;padding-left:18px}.ref li{margin-bottom:7px}
+.ref{padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(14,42,107,.25))}
+.ref .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px}
+@media(max-width:820px){.ref .wrap{grid-template-columns:minmax(0,1fr)}}
+.ref h2{font-size:30px;margin-bottom:6px}
+.ref .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.lad{display:grid;gap:10px}
+.lr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;align-items:center}
+.lr b{font-weight:600}.lr small{grid-column:2;font-size:13px;color:var(--mute)}
+.trk{position:relative;height:30px;border-radius:9px;background:rgba(148,190,255,.08)}
+.trk i{position:absolute;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--run),var(--str));display:grid;place-content:center;font:600 12px Inter,sans-serif;color:#04122e;white-space:nowrap;min-width:64px;box-shadow:0 0 16px #38bdf855}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-left:124px}
+.rules{display:grid;gap:10px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);transition:transform .2s,background .2s}
+.rule:hover{transform:translateX(4px);background:var(--glass2)}
+.rule svg.ic{width:22px;height:22px;color:var(--run);margin-top:1px}
+.rule.h svg.ic{color:var(--str)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 </style>
 <section class="band ref">
   <div class="wrap">
     <div>
-      <h2>Tempo</h2>
-      <div class="zones">
-        <div class="z"><b>Zone 2</b><span>ca. 7:00/km</span><small>Mo, Di, Do und Longrun. Plaudertempo.</small></div>
-        <div class="z"><b>4×4 min</b><span>4:00–4:10/km</span><small>90–95 % HFmax, 3 min Trabpause, letzter Durchgang so schnell wie der erste.</small></div>
-        <div class="z"><b>4×8 min</b><span>4:40–4:50/km</span><small>Ca. 90 % HFmax, 2 min Trabpause.</small></div>
-        <div class="z"><b>HM-Tempo</b><span>4:55–5:00/km</span><small>Ab Woche 9 mittwochs. Ziel 1:45 entspricht 4:59/km.</small></div>
-        <div class="z"><b>10-km-Test</b><span>47:30 / 45:15</span><small>Entspricht 1:45 bzw. 1:40 im Halbmarathon.</small></div>
-      </div>
+      <h2>Tempo-Leiter</h2>
+      <p class="sub">Schneller nach rechts. Ziel 1:45 entspricht 4:59/km.</p>
+      <div class="lad" id="lad"></div>
     </div>
     <div>
       <h2>Regeln</h2>
-      <ul>
-        <li>Longrun nie mehr als 10 % über dem längsten Lauf der letzten 30 Tage.</li>
-        <li>Zwischen Kraft und Lauf am selben Tag mindestens 3 h Abstand.</li>
-        <li>Gewicht nur steigern, wenn 2 Wiederholungen im Tank bleiben.</li>
-        <li>Bei Schmerzen an Schienbein, Knie oder Achillessehne zuerst Laufkilometer kürzen.</li>
-        <li>Rund 150 g Protein am Tag.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Hook Grip</h2>
-      <ul>
-        <li>Auch alle Aufwärmsätze im Hook Grip.</li>
-        <li>Finger knapp am Daumengelenk vorbei, nicht darauf.</li>
-        <li>Elastisches Tape, kein starres.</li>
-        <li>Steigern erst, wenn der Daumen am nächsten Tag nicht mehr schmerzt.</li>
-        <li>Rutscht der Griff, endet der Satz. Kein Wechsel auf Mixed Grip.</li>
-        <li>Pause bei Taubheit über einen Tag oder Rissen in der Haut.</li>
-      </ul>
+      <p class="sub">Lauf, Kraft und Hook Grip.</p>
+      <div class="rules" id="rules"></div>
     </div>
   </div>
 </section>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
 {
@@ -191,6 +312,7 @@ const HM = new Date(2027, 2, 27);
 const N = 14, DAY = 864e5;
 const DAYS = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const SHORT = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
 // [Mo, Di, Do, Mittwoch-Einheit, Sa-Sonderlauf, Mi-km, Sa-km, Wochen-km]
 const RUN = [
   [0,8,5,'4×4 min',null,8,11,32],[0,8,6,'4×4 min',null,8,12,34],[0,9,6,'4×4 min',null,8,13,36],[0,8,0,'3×4 min',null,6,10,24],
@@ -202,7 +324,6 @@ const DL = [3,7,11];
 const PHASE = w => w===13 ? 'Wettkampfwoche' : w>=12 ? 'Tapering' : DL.includes(w) ? 'Deload' : w<=3 ? 'Basis und VO2max' : w<=7 ? 'Schwelle' : 'Halbmarathon-Tempo';
 const de = x => String(x).replace('.', ',');
 
-// Hauptübungen: Sätze und Wdh. je Block (Wo. 1–3, 5–7, 9–11)
 const L = {
   sqMo:{n:'Kniebeuge',s:[3,3,3],r:[5,4,3]},
   bMo:{n:'Bankdrücken schwer',s:[4,4,4],r:[5,4,3]},
@@ -260,7 +381,7 @@ function week(w){
 }
 
 const PLAN = Array.from({length:N}, (_,w) => week(w));
-const log = {};               // w -> {done:Set, vals:{key:text}}
+const log = {};
 let cur = 0, ready = false, store = null, view = 'list';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -269,77 +390,139 @@ const thisWeek = () => Math.min(N-1, Math.max(0, Math.floor((today()-START)/DAY/
 const date = (w,i) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + w*7 + i);
 const key = (i,id) => `d${i}-${id}`;
 const L_ = w => log[w] || (log[w] = {done:new Set(), vals:{}});
-const color = c => `var(${c==='r'?'--red':'--str'})`;
+const cv = c => c==='r' ? '--c:var(--run);--c2:var(--run2)' : '--c:var(--str);--c2:#a5b4fc';
 const items = (w,i) => PLAN[w][i].flatMap(g => g.items.map(it => key(i,it.id)));
+const icon = it => it.u==='km' ? (it.n==='Halbmarathon' ? 'flag' : it.n==='10-km-Test' ? 'watch' : 'run') : it.u==='s' ? 'core' : /Klimm|Rudern|Face/.test(it.n) ? 'pull' : 'bar';
+const use = (n, cls='ic') => `<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const C = 2*Math.PI*52;
 
 function stats(w){
   let n=0, k=0, km=0; const l = L_(w);
   PLAN[w].forEach((g,i) => g.forEach(s => s.items.forEach(it => {
-    const kk = key(i,it.id), on = l.done.has(kk); n++; if (on) k++;
-    if (it.u==='km' && on) km += it.km||0;
+    const on = l.done.has(key(i,it.id)); n++; if (on) { k++; if (it.u==='km') km += it.km||0; }
   })));
   return {n,k,km:Math.round(km*10)/10};
 }
+const dayPct = (w,i) => { const a = items(w,i); return a.length ? a.filter(k => L_(w).done.has(k)).length / a.length : 0; };
+const mini = (p, r=18) => { const c = 2*Math.PI*r; return `<div class="mini"><svg viewBox="0 0 44 44"><circle class="tr" cx="22" cy="22" r="${r}"/><circle class="pg" cx="22" cy="22" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}"/></svg><b>${Math.round(p*100)}</b></div>`; };
 
-function renderStrip(){
-  $('strip').innerHTML = RUN.map((r,w) => {
-    const plan = r[7], st = stats(w), h = Math.max(8, plan/55*100), f = Math.min(100, st.km/plan*100);
-    return `<button class="wk${w===cur?' cur':''}${DL.includes(w)?' dl':''}" data-w="${w}" aria-label="Woche ${w+1}, ${de(plan)} km geplant, ${de(st.km)} gelaufen"><div class="bar" style="height:${h}%"><i style="height:${f}%"></i></div><b>${w+1}</b></button>`;
-  }).join('');
+// Szene: Sterne und nahtlos scrollende Hügel/Wellen
+(() => {
+  const per = (base, amps, bottom) => { let d = `M0 ${bottom}`; for (let x=0; x<=2400; x+=20) { let y = base; for (const [a,k,p] of amps) y -= a*Math.sin(2*Math.PI*k*x/1200 + p); d += ` L${x} ${y.toFixed(1)}`; } return d + ` L2400 ${bottom} Z`; };
+  $('far').setAttribute('d', per(240, [[30,1,.3],[16,3,1.2],[7,7,2]], 420));
+  $('near').setAttribute('d', per(296, [[16,2,2],[8,5,.4],[4,11,1]], 420));
+  $('wav1').setAttribute('d', per(368, [[6,10,0],[3,17,1]], 420));
+  $('wav2').setAttribute('d', per(388, [[5,8,2],[3,15,.5]], 420));
+  let s = ''; for (let i=0; i<70; i++) { const x = (i*157.3)%1200, y = (i*61.7)%210, r = (i%5===0)?1.8:1; s += `<circle class="tw" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" style="animation-delay:${(-(i*0.37)%3).toFixed(2)}s"/>`; }
+  $('stars').innerHTML = s;
+})();
+
+function buildStrip(){
+  $('strip').innerHTML = RUN.map((r,w) => `<button class="wk${DL.includes(w)?' dl':''}" data-w="${w}" aria-label="Woche ${w+1}, ${de(r[7])} km geplant"><div class="col2" style="--i:${w};--h:${Math.max(8,r[7]/55*100)}%"><i></i></div><b>${w+1}</b></button>`).join('');
+}
+function updateStrip(){
+  document.querySelectorAll('.wk').forEach(b => { const w = +b.dataset.w; b.classList.toggle('cur', w===cur); b.querySelector('i').style.height = Math.min(100, stats(w).km/RUN[w][7]*100) + '%'; });
 }
 
-function renderHead(){
-  const w = cur, st = stats(w), t = today();
+function countUp(el, to, fmt){
+  if (RM.matches) { el.textContent = fmt(to); return; }
+  const from = +el.dataset.v || 0, t0 = performance.now(), d = 700; el.dataset.v = to;
+  const step = t => { const p = Math.min(1,(t-t0)/d), e = 1-(1-p)**3; el.textContent = fmt(from + (to-from)*e); if (p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function renderHead(anim){
+  const w = cur, st = stats(w), t = today(), plan = RUN[w][7], pct = st.n ? st.k/st.n : 0;
   $('title').textContent = `Woche ${w+1} von ${N}`;
   const f = d => d.toLocaleDateString('de-AT',{day:'numeric',month:'short'});
   $('phase').textContent = `${PHASE(w)} · ${f(date(w,0))} bis ${f(date(w,6))}`;
-  $('sKm').textContent = `${de(st.km)} / ${de(RUN[w][7])}`;
-  $('sDone').textContent = `${st.k} / ${st.n}`;
+  const km = x => `${de(Math.round(x*10)/10)} / ${de(plan)}`;
+  if (anim) countUp($('sKm'), st.km, km); else { $('sKm').textContent = km(st.km); $('sKm').dataset.v = st.km; }
+  if (anim) countUp($('sPct'), pct*100, x => `${Math.round(x)} %`); else { $('sPct').textContent = `${Math.round(pct*100)} %`; $('sPct').dataset.v = pct*100; }
+  $('sDone').textContent = `${st.k} von ${st.n} erledigt`;
+  $('ring').style.strokeDashoffset = (C*(1-pct)).toFixed(1);
   const left = Math.round((HM - t)/DAY);
   $('sDays').textContent = left > 0 ? left : left === 0 ? 'Heute' : '✓';
   $('sDaysL').textContent = left > 0 ? 'Tage bis zum HM' : left === 0 ? 'Halbmarathon' : 'Halbmarathon geschafft';
-  $('prev').disabled = w===0; $('next').disabled = w===N-1;
-  renderStrip();
+  $('prev').disabled = w===0; $('next2').disabled = w===N-1;
+  // Nächste offene Einheit ab heute
+  let nx = null;
+  for (let ww = thisWeek(); ww < N && !nx; ww++) for (let i=0; i<7 && !nx; i++) {
+    if (date(ww,i) < t) continue;
+    for (const g of PLAN[ww][i]) { const it = g.items.find(x => !L_(ww).done.has(key(i,x.id))); if (it) { nx = {ww,i,g,it}; break; } }
+  }
+  $('next').innerHTML = nx ? `<small>${+date(nx.ww,nx.i)===+t ? 'Heute als Nächstes' : `Als Nächstes · ${DAYS[nx.i]}`}</small><b>${use(icon(nx.it))}${esc(nx.it.n)}</b><p>${esc(nx.it.p)}${nx.it.dt?' · '+esc(nx.it.dt):''}</p>`
+    : '<small>Alles erledigt</small><b>Starke Arbeit</b><p>Für heute ist nichts mehr offen.</p>';
+  updateStrip();
 }
 
-function renderBoard(){
+function renderBoard(dir){
   const w = cur, t = today(), l = L_(w), dis = ready ? '' : ' disabled';
-  $('board').innerHTML = PLAN[w].map((groups,i) => {
-    const dd = date(w,i), isT = +dd === +t, all = items(w,i), allOn = all.length && all.every(k => l.done.has(k));
-    const head = `<div class="dh"><h3>${DAYS[i]}${isT?'<span class="tag">Heute</span>':''}<small>${dd.toLocaleDateString('de-AT',{day:'numeric',month:'long'})}</small></h3>${all.length?`<label class="all${allOn?' on':''}"><input type="checkbox" data-day="${i}"${allOn?' checked':''}${dis}>Ganzer Tag</label>`:''}</div>`;
-    const body = groups.length ? groups.map(g => `<div class="grp" style="--c:${color(g.c)}">${esc(g.n)}${g.c==='r'?'':'<span>Gewicht</span>'}</div>` +
-      g.items.map(it => { const k = key(i,it.id), on = l.done.has(k), ph = it.u==='s' ? 'Sek.' : 'kg';
-        return `<div class="it${on?' done':''}" style="--c:${color(g.c)}" data-row="${k}"><label><input class="ck" type="checkbox" data-k="${k}" aria-label="${esc(it.n)} erledigt"${on?' checked':''}${dis}><span class="nm"><span>${esc(it.n)}</span><em>${esc(it.p||'')}</em></span></label>${it.u==='km' ? '<span></span>' : `<input class="val" id="v-${w}-${k}" data-v="${k}" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="${ph}" aria-label="${esc(it.n)}: ${ph}" value="${esc(l.vals[k]||'')}"${dis}>`}${it.dt?`<div class="dt">${esc(it.dt)}</div>`:''}</div>`; }).join('')).join('')
-      : '<p class="restmsg">Ruhetag. Schlafen, essen, spazieren.</p>';
-    return `<article class="day${isT?' today':''}${groups.length?'':' rest'}" id="day${i}">${head}${body}</article>`;
+  const b = $('board'); b.className = 'board' + (dir!=null ? ' enter' + (dir>0?' r':dir<0?' l':'') : '');
+  b.innerHTML = PLAN[w].map((groups,i) => {
+    const dd = date(w,i), isT = +dd === +t, all = items(w,i), allOn = all.length && all.every(k => l.done.has(k)), p = dayPct(w,i);
+    const head = `<div class="dh">${all.length ? mini(p) : ''}<div><h3>${DAYS[i]}${isT?'<span class="tag">Heute</span>':''}${allOn?'<span class="won">Geschafft</span>':''}</h3><small>${dd.toLocaleDateString('de-AT',{day:'numeric',month:'long'})}</small></div>${all.length?`<label class="all${allOn?' on':''}"><input type="checkbox" data-day="${i}"${allOn?' checked':''}${dis}><span class="sw"></span>Ganzer Tag</label>`:''}</div>`;
+    const body = groups.length ? groups.map(g => `<div class="grp" style="${cv(g.c)}">${use(g.c==='r'?'run':'bar')}${esc(g.n)}${g.c==='r'?'':'<span>Gewicht</span>'}</div>` +
+      g.items.map(it => { const k = key(i,it.id), on = l.done.has(k), ph = it.u==='s' ? 'Sek.' : 'kg', cid = `c-${w}-${k}`;
+        return `<div class="it${on?' done':''}" style="${cv(g.c)}"><span class="ckw"><input class="ck" type="checkbox" id="${cid}" data-k="${k}"${on?' checked':''}${dis}><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span><label class="nm" for="${cid}">${use(icon(it))}<span class="t">${esc(it.n)}</span><em>${esc(it.p||'')}</em></label>${it.u==='km' ? '<span></span>' : `<input class="val" id="v-${w}-${k}" data-v="${k}" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="${ph}" aria-label="${esc(it.n)}: ${ph}" value="${esc(l.vals[k]||'')}"${dis}>`}${it.dt?`<div class="dt">${esc(it.dt)}</div>`:''}</div>`; }).join('')).join('')
+      : `<div class="restw">${use('moon')}<span>Ruhetag. Schlafen, essen, spazieren.</span></div>`;
+    return `<article class="day${isT?' today':''}${groups.length?'':' rest'}${allOn?' complete':''}" id="day${i}" style="--i:${i}">${head}${body}</article>`;
   }).join('');
 }
 
-function renderCal(){
+function renderCal(dir){
   const w = cur, t = today(), l = L_(w);
-  $('cal').innerHTML = PLAN[w].map((groups,i) => {
+  const c = $('cal'); c.className = 'cal' + (dir!=null ? ' enter' + (dir>0?' r':dir<0?' l':'') : '');
+  c.hidden = view !== 'cal';
+  c.innerHTML = PLAN[w].map((groups,i) => {
     const dd = date(w,i), isT = +dd === +t;
-    const blocks = groups.length ? groups.map((g,gi) => {
+    const blocks = groups.length ? groups.map(g => {
       const ks = g.items.map(it => key(i,it.id)), k = ks.filter(x => l.done.has(x)).length, fin = k === ks.length;
       const sub = g.c==='r' ? g.items.map(it => `${esc(it.n)} · ${esc(it.p)}`).join('<br>') : g.items.map(it => esc(it.n)).join('<br>');
-      return `<button class="blk${fin?' done':''}" style="--c:${color(g.c)}" data-day="${i}"><b>${esc(g.n)}</b>${sub}<div class="prog">${k} von ${ks.length} erledigt</div></button>`;
-    }).join('') : `<button class="blk free" data-day="${i}"><b>Ruhetag</b></button>`;
-    return `<div class="col${isT?' today':''}"><div class="ch"><h3>${SHORT[i]}</h3><small>${dd.toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})}</small></div>${blocks}</div>`;
+      const ic = g.c==='r' ? icon(g.items[0]) : 'bar';
+      return `<button class="blk${fin?' done':''}" style="${cv(g.c)}" data-day="${i}">${use(ic,'ic bg')}<b>${use(ic)}${esc(g.n)}</b>${sub}<div class="prog" style="--p:${Math.round(k/ks.length*100)}%"><i></i></div></button>`;
+    }).join('') : `<button class="blk free" data-day="${i}"><b>${use('moon')}Ruhetag</b></button>`;
+    return `<div class="col${isT?' today':''}" style="--i:${i}"><div class="ch"><div><h3>${SHORT[i]}</h3><small>${dd.toLocaleDateString('de-AT',{day:'numeric',month:'numeric'})}</small></div>${groups.length?mini(dayPct(w,i)):''}</div>${blocks}</div>`;
   }).join('');
 }
 
-function renderAll(){ renderHead(); renderBoard(); renderCal(); }
+function renderAll(dir){ renderHead(true); renderBoard(dir); renderCal(dir); }
 
-// Nach neuen Daten nur Werte im Board anpassen, damit kein Feld beim Tippen den Fokus verliert
 function sync(){
   const l = L_(cur);
   document.querySelectorAll('#board .ck').forEach(c => { c.checked = l.done.has(c.dataset.k); c.disabled = !ready; c.closest('.it').classList.toggle('done', c.checked); });
   document.querySelectorAll('#board .val').forEach(v => { v.disabled = !ready; if (v !== document.activeElement) v.value = l.vals[v.dataset.v] || ''; });
-  document.querySelectorAll('#board [data-day]').forEach(c => { const all = items(cur,+c.dataset.day), on = all.every(k => l.done.has(k)); c.checked = on; c.disabled = !ready; c.closest('.all').classList.toggle('on', on); });
-  renderHead(); renderCal();
+  document.querySelectorAll('#board [data-day]').forEach(c => {
+    const i = +c.dataset.day, all = items(cur,i), on = all.every(k => l.done.has(k)), card = $('day'+i), p = dayPct(cur,i);
+    c.checked = on; c.disabled = !ready; c.closest('.all').classList.toggle('on', on);
+    card.querySelector('.mini').outerHTML = mini(p);
+    const h = card.querySelector('h3'), won = h.querySelector('.won');
+    if (on && !won) h.insertAdjacentHTML('beforeend','<span class="won">Geschafft</span>'); else if (!on && won) won.remove();
+    if (on && !card.classList.contains('complete')) { card.classList.remove('complete'); void card.offsetWidth; card.classList.add('complete'); } else if (!on) card.classList.remove('complete');
+  });
+  renderHead(false); renderCal(null);
 }
 
-// Speichern: ein Dokument pro Woche, Schreibvorgänge nacheinander
+// Konfetti
+const fx = $('fx'), ctx = fx.getContext('2d'); let parts = [], running = false;
+function burst(x, y, n=40, spread=1){
+  if (RM.matches) return;
+  const dpr = devicePixelRatio || 1; fx.width = innerWidth*dpr; fx.height = innerHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols = ['#38bdf8','#22d3ee','#818cf8','#a5b4fc','#ffffff','#5eead4','#f472b6'];
+  for (let i=0; i<n; i++) { const a = Math.random()*Math.PI*2, v = (2+Math.random()*6)*spread; parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4*spread,s:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],l:1,sq:Math.random()<.5}); }
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  parts = parts.filter(p => p.l > 0);
+  for (const p of parts) { p.vy += .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l -= .012;
+    ctx.save(); ctx.globalAlpha = Math.max(0,p.l); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+    if (p.sq) ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s/1.5); else { ctx.beginPath(); ctx.arc(0,0,p.s/2.4,0,7); ctx.fill(); } ctx.restore(); }
+  if (parts.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0,0,innerWidth,innerHeight); }
+}
+const at = el => { const r = el.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; };
+
+// Speichern: ein Dokument pro Woche, nacheinander
 let chain = Promise.resolve();
 function save(w){
   const l = L_(w), data = {week:w, done:[...l.done], vals:{...l.vals}};
@@ -350,29 +533,45 @@ function save(w){
 
 $('board').addEventListener('change', e => {
   if (!ready) return;
-  const el = e.target, l = L_(cur);
-  if (el.dataset.k) { el.checked ? l.done.add(el.dataset.k) : l.done.delete(el.dataset.k); }
-  else if (el.dataset.day) { items(cur,+el.dataset.day).forEach(k => el.checked ? l.done.add(k) : l.done.delete(k)); }
+  const el = e.target, l = L_(cur), before = stats(cur).k;
+  let day = null;
+  if (el.dataset.k) { el.checked ? l.done.add(el.dataset.k) : l.done.delete(el.dataset.k); day = +el.dataset.k.slice(1, el.dataset.k.indexOf('-')); if (el.checked) burst(...at(el), 26, .8); }
+  else if (el.dataset.day) { day = +el.dataset.day; items(cur,day).forEach(k => el.checked ? l.done.add(k) : l.done.delete(k)); }
   else if (el.dataset.v) { const v = el.value.trim().slice(0,12); if ((l.vals[el.dataset.v]||'') === v) return; if (v) l.vals[el.dataset.v] = v; else delete l.vals[el.dataset.v]; }
   else return;
+  const wasDone = day!=null && $('day'+day).classList.contains('complete');
   sync(); save(cur);
+  if (day!=null && !wasDone && dayPct(cur,day) === 1) burst(...at($('day'+day).querySelector('.mini')), 110, 1.3);
+  const st = stats(cur); if (st.k === st.n && before < st.n) { burst(innerWidth*.25, innerHeight*.35, 140, 1.6); burst(innerWidth*.75, innerHeight*.35, 140, 1.6); }
 });
 $('board').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('val')) e.target.blur(); });
-$('cal').addEventListener('click', e => { const b = e.target.closest('.blk'); if (!b) return; setView('list'); const d = $('day'+b.dataset.day); if (d) d.scrollIntoView({block:'start'}); });
-$('strip').addEventListener('click', e => { const b = e.target.closest('.wk'); if (b) { cur = +b.dataset.w; renderAll(); } });
-$('prev').onclick = () => { if (cur>0) { cur--; renderAll(); } };
-$('next').onclick = () => { if (cur<N-1) { cur++; renderAll(); } };
-$('now').onclick = () => { cur = thisWeek(); renderAll(); const t = document.querySelector(view==='list' ? '.day.today' : '.col.today'); if (t) t.scrollIntoView({block:'nearest', inline:'start'}); };
+$('cal').addEventListener('click', e => { const b = e.target.closest('.blk'); if (!b) return; setView('list'); const d = $('day'+b.dataset.day); if (d) d.scrollIntoView({block:'start', behavior: RM.matches ? 'auto' : 'smooth'}); });
+$('strip').addEventListener('click', e => { const b = e.target.closest('.wk'); if (b) { const n = +b.dataset.w, d = Math.sign(n-cur); cur = n; renderAll(d); } });
+$('prev').onclick = () => { if (cur>0) { cur--; renderAll(-1); } };
+$('next2').onclick = () => { if (cur<N-1) { cur++; renderAll(1); } };
+$('now').onclick = () => { const n = thisWeek(), d = Math.sign(n-cur); cur = n; renderAll(d); const t = document.querySelector(view==='list' ? '.day.today' : '.col.today'); if (t) t.scrollIntoView({block:'nearest', inline:'start', behavior: RM.matches ? 'auto' : 'smooth'}); };
 
 function setView(v){
   view = v;
   $('board').hidden = v !== 'list'; $('cal').hidden = v !== 'cal';
   $('vList').setAttribute('aria-pressed', v==='list'); $('vCal').setAttribute('aria-pressed', v==='cal');
+  $('seg').classList.toggle('isCal', v==='cal');
   try { localStorage.setItem('ironman-view', v); } catch(e){}
-  if (v === 'cal') { const t = document.querySelector('.col.today'); if (t) $('cal').scrollLeft = t.offsetLeft - $('cal').offsetLeft; }
+  if (v === 'cal') { renderCal(0); const t = document.querySelector('.col.today'); if (t) $('cal').scrollLeft = t.offsetLeft - $('cal').offsetLeft; }
+  else renderBoard(0), sync();
 }
 $('vList').onclick = () => setView('list');
 $('vCal').onclick = () => setView('cal');
+
+// Tempo-Leiter und Regeln
+(() => {
+  const sec = s => { const [m,x] = s.split(':'); return +m*60 + +x; }, lo = 450, hi = 225, pos = s => (lo - sec(s))/(lo-hi)*100;
+  const Z = [['Zone 2','6:50','7:10','Mo, Di, Do und Longrun. Plaudertempo.'],['Longrun-Finish','5:10','5:20','Letzte 3–5 km in Woche 5–7, 9 und 10.'],['HM-Tempo','4:55','5:00','Ab Woche 9 mittwochs. 1:45 = 4:59/km.'],['4×8 min','4:40','4:50','Ca. 90 % HFmax, 2 min Trabpause.'],['4×4 min','4:00','4:10','90–95 % HFmax, 3 min Trabpause.']];
+  $('lad').innerHTML = Z.map(([n,a,b,t]) => { const l = pos(b), r = pos(a); return `<div class="lr"><b>${n}</b><div class="trk"><i style="left:${Math.min(l, 100-24).toFixed(1)}%;width:${Math.max(r-l,2).toFixed(1)}%">${a===b?a:`${a}–${b}`}</i></div><small>${t}</small></div>`; }).join('') + '<div class="axis"><span>7:30/km</span><span>5:00</span><span>3:45/km</span></div>';
+  const R = [['shield','Longrun nie mehr als 10 % über dem längsten Lauf der letzten 30 Tage.'],['bolt','Zwischen Kraft und Lauf am selben Tag mindestens 3 h Abstand.'],['bar','Gewicht nur steigern, wenn 2 Wiederholungen im Tank bleiben.'],['heart','Bei Schmerzen an Schienbein, Knie oder Achillessehne zuerst Laufkilometer kürzen.'],['leaf','Rund 150 g Protein am Tag.']];
+  const H = ['Auch alle Aufwärmsätze im Hook Grip.','Finger knapp am Daumengelenk vorbei, nicht darauf. Elastisches Tape.','Steigern erst, wenn der Daumen am nächsten Tag nicht mehr schmerzt.','Rutscht der Griff, endet der Satz. Kein Wechsel auf Mixed Grip.','Pause bei Taubheit über einen Tag oder Rissen in der Haut.'];
+  $('rules').innerHTML = R.map(([i,t]) => `<div class="rule">${use(i)}<span>${t}</span></div>`).join('') + H.map(t => `<div class="rule h">${use('pull')}<span><b>Hook Grip:</b> ${t}</span></div>`).join('');
+})();
 
 addEventListener('claude:export', e => {
   const rows = [], l = L_(cur);
@@ -380,33 +579,33 @@ addEventListener('claude:export', e => {
   e.detail.setRows('#board', rows);
 });
 
-function take(w, v){
+function take(v){
   if (!v || !Number.isInteger(v.week) || v.week<0 || v.week>=N) return;
   const vals = {};
   if (v.vals && typeof v.vals === 'object') for (const k in v.vals) if (typeof v.vals[k] === 'string') vals[k] = v.vals[k].slice(0,12);
   log[v.week] = {done:new Set(Array.isArray(v.done) ? v.done.filter(x => typeof x === 'string') : []), vals};
 }
-
 function useLocal(msg){
   store = 'local';
-  try { const o = JSON.parse(localStorage.getItem('ironman-log2')||'{}'); for (const k in o) take(+k, {week:+k, ...o[k]}); } catch(e){}
+  try { const o = JSON.parse(localStorage.getItem('ironman-log2')||'{}'); for (const k in o) take({week:+k, ...o[k]}); } catch(e){}
   ready = true; $('save').textContent = msg; sync();
 }
 
 cur = thisWeek();
-renderAll();
+buildStrip();
+renderAll(0);
 try { if (localStorage.getItem('ironman-view') === 'cal') setView('cal'); } catch(e){}
 
 (async () => {
   const db = window.claude ? await window.claude.use('db') : null;
-  if (!db) { useLocal('Einträge werden nur in diesem Browser gespeichert'); return; }
+  if (!db) { useLocal('Auf diesem Gerät gespeichert'); return; }
   store = db;
-  const timer = setTimeout(() => { if (!ready) $('save').textContent = 'Gespeicherte Einträge laden nicht. Bitte neu laden.'; }, 10000);
+  const timer = setTimeout(() => { if (!ready) $('save').textContent = 'Laden klappt nicht, bitte neu laden'; }, 10000);
   db.collection('log').onSnapshot(snap => {
-    snap.docs.forEach(d => take(null, d.data()));
-    if (!ready && !(snap.metadata && snap.metadata.fromCache)) { ready = true; clearTimeout(timer); $('save').textContent = 'Wird automatisch gespeichert'; }
+    snap.docs.forEach(d => take(d.data()));
+    if (!ready && !(snap.metadata && snap.metadata.fromCache)) { ready = true; clearTimeout(timer); $('save').textContent = 'Synchronisiert'; }
     sync();
-  }, () => { clearTimeout(timer); $('save').textContent = 'Gespeicherte Einträge laden nicht. Bitte neu laden.'; });
+  }, () => { clearTimeout(timer); $('save').textContent = 'Laden klappt nicht, bitte neu laden'; });
 })();
 }
 </script>
